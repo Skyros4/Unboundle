@@ -32,6 +32,7 @@ repositories {
     strictMaven("https://api.modrinth.com/maven", "Modrinth", "maven.modrinth")
     maven("https://maven.shedaniel.me/")
     maven("https://maven.terraformersmc.com/releases/")
+//    maven("https://maven.misterpemodder.com/libs-release/")
 }
 
 dependencies {
@@ -56,6 +57,7 @@ dependencies {
     modCompileOnly("com.terraformersmc:modmenu:${property("deps.modmenu")}")
     modLocalRuntime("me.shedaniel.cloth:cloth-config-fabric:${property("deps.cloth_config")}")
     modLocalRuntime("com.terraformersmc:modmenu:${property("deps.modmenu")}")
+//    modLocalRuntime("com.misterpemodder:shulkerboxtooltip-fabric:${property("deps.shulkerboxtooltip")}") { isTransitive = false }
 }
 
 loom {

@@ -56,7 +56,7 @@ public class BundleContentsMutableMixin {
     // When adding an item to the bundle, and there's already an item of the same type already present in there,
     // preserve the position of the latter instead of moving that item to the front.
     // Also make the slot visible in the current window, and select it.
-    @Redirect(
+    @WrapOperation(
             method = "tryInsert(Lnet/minecraft/world/item/ItemStack;)I",
             at = @At(
                     value = "INVOKE",
@@ -74,6 +74,7 @@ public class BundleContentsMutableMixin {
             int i,
              //?}
             Object item,
+            Operation<Void> original,
             @Local(ordinal = 1) int indexOfSameItem
     ) {
         // Instead of adding it to the start, add the merged items back to where they used to be.
@@ -101,7 +102,7 @@ public class BundleContentsMutableMixin {
     // When adding a new item to the bundle, add it right where the selectedItem cursor pointed to, not at the beginning.
     // Also, automatically select the slot of the item just added.
     // If insertion causes a new topmost row with just 1 item in it to appear, shift the rowOffset accordingly.
-    @Redirect(
+    @WrapOperation(
             method = "tryInsert(Lnet/minecraft/world/item/ItemStack;)I",
             at = @At(
                     value = "INVOKE",
@@ -118,7 +119,8 @@ public class BundleContentsMutableMixin {
             //? if < 26.3 {
             int i,
             //?}
-            Object item
+            Object item,
+            Operation<Void> original
     ) {
         // Instead of adding it to the start, add the new items to the right of where the cursor pointed to.
         int newItemIndex = Math.min(selectedItem + 1, items.size());
@@ -145,14 +147,14 @@ public class BundleContentsMutableMixin {
     }
 
     // Leaves the selection cursor where it was after removing an item
-    @Redirect(
+    @WrapOperation(
             method = "removeOne()Lnet/minecraft/world/item/ItemStack;",
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraft/world/item/component/BundleContents$Mutable;toggleSelectedItem(I)V"
             )
     )
-    public void removeOne$toggleSelectedItem(BundleContents.Mutable instance, int i) {
+    public void removeOne$toggleSelectedItem(BundleContents.Mutable instance, int i, Operation<Void> original) {
         if (this.selectedItem >= 0) {
             this.toggleSelectedItem(this.selectedItem - 1);
         }
