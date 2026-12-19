@@ -11,7 +11,15 @@ import unboundle.BundleTooltipContext;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientBundleTooltip;
+//? if >= 26.4 {
+/*import net.minecraft.client.gui.GuiPipeline;
+*///?} else if >= 26.3 {
+/*import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.renderer.RenderPipelines;
+*///?} else {
+import com.mojang.blaze3d.pipeline.RenderPipeline;
+import net.minecraft.client.renderer.RenderPipelines;
+//?}
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -225,25 +233,30 @@ public class ClientBundleTooltipMixin {
         // Determines the color of the shadow. If the high contrast texture pack is loaded, make it bright instead of dark for better visibility.
         int shadowTint = BundleTooltipContext.highContrast ? 0xFFFFFFFF : 0xFF000000;
         Fraction weight = ((BundleContentsAccessor)(Object) contents).invokeGetWeight(itemStack).getOrThrow();
+        //? if >= 26.4 {
+        /*final GuiPipeline TEXTURED = GuiPipeline.TEXTURED;
+        *///?} else {
+        final RenderPipeline TEXTURED = RenderPipelines.GUI_TEXTURED;
+         //?}
         // Soft check for 16/64 and above for unstackables, items with a high count and nested bundles with enough items.
         // These will get "heavy" in the bundle GUI
         if (weight.compareTo(Fraction.getFraction(16, 64)) >= 0) {
             int shadowSize = SLOT_SIZE + 2;
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_BACKGROUND_SPRITE, j, k, shadowSize, shadowSize, shadowTint);
+            guiGraphics.blitSprite(TEXTURED, SLOT_BACKGROUND_SPRITE, j, k, shadowSize, shadowSize, shadowTint);
         }
         // In the same vein, anything with a weight between 4/64 and 15/64 is considered "a little heavy".
         else if (weight.compareTo(Fraction.getFraction(4, 64)) >= 0) {
             int shadowSize = SLOT_SIZE + 1;
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_BACKGROUND_SPRITE, j, k, shadowSize, shadowSize, shadowTint);
+            guiGraphics.blitSprite(TEXTURED, SLOT_BACKGROUND_SPRITE, j, k, shadowSize, shadowSize, shadowTint);
         }
 
         if (isSelected) { // if the item was selected
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_HIGHLIGHT_BACK_SPRITE, j, k, SLOT_SIZE, SLOT_SIZE);
+            guiGraphics.blitSprite(TEXTURED, SLOT_HIGHLIGHT_BACK_SPRITE, j, k, SLOT_SIZE, SLOT_SIZE);
             guiGraphics.item(itemStack, j + SLOT_MARGIN, k + SLOT_MARGIN, slotIndex2);
             guiGraphics.itemDecorations(font, itemStack, j + SLOT_MARGIN, k + SLOT_MARGIN);
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_HIGHLIGHT_FRONT_SPRITE, j, k, SLOT_SIZE, SLOT_SIZE);
+            guiGraphics.blitSprite(TEXTURED, SLOT_HIGHLIGHT_FRONT_SPRITE, j, k, SLOT_SIZE, SLOT_SIZE);
         } else{ // the default look of a slot
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_BACKGROUND_SPRITE, j, k, SLOT_SIZE, SLOT_SIZE);
+            guiGraphics.blitSprite(TEXTURED, SLOT_BACKGROUND_SPRITE, j, k, SLOT_SIZE, SLOT_SIZE);
             guiGraphics.item(itemStack, j + SLOT_MARGIN, k + SLOT_MARGIN, slotIndex2);
             guiGraphics.itemDecorations(font, itemStack, j + SLOT_MARGIN, k + SLOT_MARGIN);
         }
@@ -263,7 +276,9 @@ public class ClientBundleTooltipMixin {
             method = "extractProgressbar(IILnet/minecraft/client/gui/Font;Lnet/minecraft/client/gui/GuiGraphics;Lorg/apache/commons/lang3/math/Fraction;)V",
             at = @At(
                     value = "INVOKE",
-                    //? if >= 26.3 {
+                    //? if >= 26.4 {
+                    /*target = "Lnet/minecraft/client/gui/GuiGraphics;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/ResourceLocation;IIII)V",
+                    *///?} else if >= 26.3 {
                     /*target = "Lnet/minecraft/client/gui/GuiGraphics;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/ResourceLocation;IIII)V",
                     *///?} else {
                     target = "Lnet/minecraft/client/gui/GuiGraphics;blitSprite(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/ResourceLocation;IIII)V",

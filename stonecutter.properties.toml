@@ -5,7 +5,7 @@ mod.group = "unboundle"
 mod.version = "1.0.2"
 
 deps.fabric_loader = "0.19.2"
-loomx.loom_version = "1.17-SNAPSHOT"
+loomx.loom_version = "1.20.2"
 
 ["1.21.2"]
 mod.mc_compat = "1.21.2"
@@ -96,3 +96,12 @@ deps.fabric_api = "0.161.0+26.3"
 deps.cloth_config = "26.3.159"
 deps.modmenu = "21.0.0"
 deps.shulkerboxtooltip = "5.4.2+26.3"
+
+["26.4"]
+mod.mc_compat = "26.4"
+mod.mc_releases = ["26.4", "26.4.1"]
+
+deps.fabric_api = "0.170.0+26.4.1"
+deps.cloth_config = "26.4.173"
+deps.modmenu = "22.0.0-rc.3"
+deps.shulkerboxtooltip = "5.4.4+26.4"

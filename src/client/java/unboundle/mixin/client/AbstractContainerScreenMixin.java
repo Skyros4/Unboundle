@@ -2,6 +2,9 @@ package unboundle.mixin.client;
 
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.sugar.Local;
+//? if >= 26.4 {
+/*import net.minecraft.client.gui.components.inventory.SlotWidget;
+*///?}
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
@@ -28,6 +31,20 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
 
     // Prevent the vanilla safeguard of resetting selectedItem on QUICK_MOVE from firing if trying to insert as a separate item.
     // Applies to all screens except for CreativeModeInventoryScreen.
+    //? if >= 26.4 {
+    /*@WrapWithCondition(
+            method = "slotClicked(Lnet/minecraft/client/gui/components/inventory/SlotWidget;IILnet/minecraft/world/inventory/ClickType;)V",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/client/gui/components/inventory/SlotWidget;clickSlot(Lnet/minecraft/world/inventory/ClickType;)V"
+            )
+    )
+    private boolean disableSelectedItemResetOnSeparateInsertion(SlotWidget instance, ClickType clickType,
+                                                                @Local(ordinal = 0, argsOnly = true) int i,
+                                                                @Local(ordinal = 1, argsOnly = true) int j,
+                                                                @Local(ordinal = 0) Slot slot) {
+
+    *///?} else {
     @WrapWithCondition(
             method = "slotClicked(Lnet/minecraft/world/inventory/Slot;IILnet/minecraft/world/inventory/ClickType;)V",
             at = @At(
@@ -38,6 +55,7 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
     private boolean disableSelectedItemResetOnSeparateInsertion(AbstractContainerScreen instance, Slot slot, ClickType clickType,
                                         @Local(ordinal = 0, argsOnly = true) int i,
                                         @Local(ordinal = 1, argsOnly = true) int j) {
+    //?}
         if (slot == null) return true;
         ItemStack slotItem = slot.getItem();
         ItemStack carried = this.menu.getCarried();
